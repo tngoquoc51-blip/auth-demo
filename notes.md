@@ -1,1 +1,1 @@
-Ghi chu tuan 1
+Noi dung tu nhanh main

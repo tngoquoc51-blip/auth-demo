@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# auth-demo
 
-## Getting Started
+Bài thực tập tuần 1: đăng nhập với DummyJSON bằng Next.js.
 
-First, run the development server:
+## Cách chạy
+1. Cài Node.js 20.9 trở lên
+2. npm install
+3. npm run dev
+4. Mở http://localhost:3000/login (tài khoản thử: emilys / emilyspass)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Cấu trúc chính
+- app/layout.tsx: khung chung của các trang
+- app/page.tsx: trang chủ
+- app/login/page.tsx: trang đăng nhập
+- app/profile/page.tsx: trang thông tin người dùng
+- public/: file tĩnh
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Luồng xác thực
+1. Gửi username, password tới POST /auth/login
+2. Nhận accessToken, refreshToken và lưu vào localStorage
+3. Gọi GET /auth/me kèm header Authorization: Bearer <accessToken>
+4. Đăng xuất: xóa token, quay về /login
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Lỗi đã gặp và cách sửa
+- Không chạy được npm, npx: máy chỉ có file node.exe, cần cài Node.js đầy đủ
+- "The default export is not a React Component": file page.tsx chưa lưu
+- git nhận cả thư mục người dùng làm kho: chạy git init trong thư mục dự án
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Hạn chế
+- Token lưu trong localStorage chỉ phù hợp để học
+- Chưa tự làm mới token bằng /auth/refresh
